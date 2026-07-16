@@ -6,9 +6,9 @@ import Image from "next/image";
 
 export default function Donate() {
   const [donationData] = useState({
-    bankAccount: "123-456-789-012",
-    bankName: "Example Bank",
-    fpsId: "987654321",
+    bankAccount: "203-631858-883",
+    bankName: "恆生銀行",
+    fpsId: "46120100",
     atmInstruction: "存款至指定銀行賬戶，櫃員機存款後請保留收據。",
     onlineBanking:
       "收款人名稱：\n如個別網上銀行限制收款人名稱字母數目，請順序由左至右輸入，直至受限制為止。",
