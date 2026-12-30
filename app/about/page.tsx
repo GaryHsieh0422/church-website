@@ -31,7 +31,7 @@ export default function About() {
       id: "5",
       title: "教會同工",
       content:
-        "堂主任：葉向榮傳道\n傳道同工：關曉暉傳道、申融融傳道",
+        "堂主任：\n 葉向榮傳道\n傳道同工：\n關曉暉傳道、申融融傳道",
     },
     {
       id: "8",
