@@ -2,14 +2,11 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
-
 interface TimelineItem {
   id: string;
   title: string;
   content: string;
   subItems?: string[];
-  image?: string;
 }
 
 export default function About() {
@@ -17,14 +14,8 @@ export default function About() {
     {
       id: "1",
       title: "關於教會",
-      content: "test",
-      image: "/1.png", 
-    },
-    {
-      id: "2",
-      title: "我們是誰",
-      content: "test",
-      image: "/1.png",
+      content:
+        "我們是一間座落於東涌的教會，致力服侍區內的鄰舍，與社區一同成長。教會於 2014 年成立，前身為中國基督教播道會同福堂的分堂（東涌堂）；經過多年的紮根與籌備，已於 2026 年 4 月 1 日正式自立為中國基督教播道會雅博堂，展開服侍社區的新里程。\n\n教會陪伴兒童、青少年、家長、成人及長者等不同群體同行，並透過社區服侍與伙伴合作，將祝福帶進東涌。",
     },
     {
       id: "3",
@@ -38,18 +29,9 @@ export default function About() {
     },
     {
       id: "5",
-      title: "認識我們的團隊",
-      content: "test",
-    },
-    {
-      id: "6",
-      title: "我們的部門",
-      content: "test",
-    },
-    {
-      id: "7",
-      title: "我們的歷程",
-      content: "test",
+      title: "教會同工",
+      content:
+        "堂主任：葉向榮傳道\n傳道同工：關曉暉傳道、申融融傳道",
     },
     {
       id: "8",
@@ -99,9 +81,9 @@ export default function About() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-amber-50 to-amber-100/30 py-24">
+    <main className="site-page py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-extrabold text-center mb-12 tracking-tight leading-tight">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-extrabold text-center text-[#163632] mb-12 tracking-wide leading-tight">
           關於教會
         </h1>
 
@@ -124,7 +106,7 @@ export default function About() {
                   variants={markerVariants}
                   whileHover={{
                     scale: 1.25,
-                    backgroundColor: "#b45309",
+                    backgroundColor: "#1f6f66",
                     rotate: 10,
                   }}
                   transition={{ duration: 0.3 }}
@@ -145,7 +127,7 @@ export default function About() {
                   whileTap={{ scale: 0.98 }}
                   variants={cardVariants}
                 >
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-gray-800 mb-4 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-semibold text-[#163632] mb-4 tracking-wide">
                     {item.title}
                   </h2>
                   <AnimatePresence>
@@ -161,30 +143,7 @@ export default function About() {
                           transition: { duration: 0.3 },
                         }}
                       >
-                        <div className="flex flex-col md:flex-row gap-6">
-                          <div className="md:w-1/3">
-                            {item.image ? (
-                              <motion.div
-                                className="w-full h-48 rounded-lg overflow-hidden relative shadow-inner"
-                                variants={contentVariants}
-                              >
-                                <Image
-                                  src={item.image}
-                                  alt={item.title}
-                                  layout="fill"
-                                  objectFit="cover"
-                                  className="rounded-lg"
-                                  priority={index === 0}
-                                />
-                              </motion.div>
-                            ) : (
-                              <motion.div
-                                className="w-full h-48 bg-gradient-to-br from-amber-100 to-amber-200 rounded-lg flex items-center justify-center text-gray-600 text-base font-sans font-medium shadow-inner"
-                                variants={contentVariants}
-                              ></motion.div>
-                            )}
-                          </div>
-                          <div className="md:w-2/3">
+                        <div>
                             {item.subItems ? (
                               <ul className="list-none space-y-4 text-base font-sans text-gray-700 leading-relaxed">
                                 {item.subItems.map((subItem, subIndex) => (
@@ -207,12 +166,11 @@ export default function About() {
                                 ))}
                               </ul>
                             ) : (
-                              <p className="text-base sm:text-lg font-sans text-gray-600 leading-relaxed tracking-wide">
+                              <p className="whitespace-pre-line text-base sm:text-lg font-sans text-gray-600 leading-relaxed tracking-wide">
                                 {item.content}
                               </p>
                             )}
                           </div>
-                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>

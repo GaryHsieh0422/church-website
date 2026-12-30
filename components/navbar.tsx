@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +21,17 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-amber-100 w-full relative z-50">
+    <nav className="bg-[#e7f6f1] w-full relative z-50 text-[#163632]">
+        <div className="relative w-full aspect-[4/1] overflow-hidden bg-[#d7efe8]">
+          <Image
+            src="/Banner.jpg"
+            alt="中國基督教播道會雅博堂"
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain"
+          />
+        </div>
         <div className="px-4 py-3 mx-auto flex justify-center">
           <div className="flex items-center w-full relative">
             <button
@@ -74,7 +85,7 @@ export default function Navbar() {
               ].map((item) => (
                 <li className="flex-1" key={item.text}>
                   <Link href={item.href} passHref>
-                    <button className="w-full text-gray-800 hover:text-amber-700 hover:underline hover:decoration-2 hover:underline-offset-4 transition-colors duration-200 font-medium tracking-wide py-2 px-4 text-center">
+                    <button className="w-full text-[#163632] hover:text-[#1f6f66] hover:underline hover:decoration-[#9a7040] hover:decoration-2 hover:underline-offset-4 transition-colors duration-200 font-medium tracking-wide py-2 px-4 text-center">
                       {item.text}
                     </button>
                   </Link>
@@ -86,7 +97,7 @@ export default function Navbar() {
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
-                <button className="w-full text-gray-800 hover:text-amber-700 hover:underline hover:decoration-2 hover:underline-offset-4 transition-colors duration-200 font-medium tracking-wide py-2 px-4 flex items-center justify-center">
+                <button className="w-full text-[#163632] hover:text-[#1f6f66] hover:underline hover:decoration-[#9a7040] hover:decoration-2 hover:underline-offset-4 transition-colors duration-200 font-medium tracking-wide py-2 px-4 flex items-center justify-center">
                   資源下載
                   <svg
                     className="w-4 h-4 ml-1"
@@ -103,14 +114,14 @@ export default function Navbar() {
                   </svg>
                 </button>
                 {dropdownVisible && (
-                  <ul className="absolute bg-amber-50 shadow-lg rounded-md mt-1 w-40 z-10 left-1/2 transform -translate-x-1/2 transition-opacity duration-300 opacity-100">
+                  <ul className="absolute bg-white shadow-lg rounded-md mt-1 w-40 z-10 left-1/2 transform -translate-x-1/2 border border-[#c3e7de]">
                     {[
                       { href: "/resources/newsletter", text: "電子週刊" },
                       { href: "/resources/annual-report", text: "年報" },
                     ].map((subItem) => (
                       <li key={subItem.text}>
                         <Link href={subItem.href} passHref>
-                          <button className="w-full text-gray-800 hover:bg-amber-100 hover:text-amber-700 hover:underline hover:decoration-2 hover:underline-offset-4 transition-colors duration-200 font-normal tracking-normal py-2 px-4 text-sm text-center">
+                          <button className="w-full text-[#163632] hover:bg-[#e7f6f1] hover:text-[#1f6f66] transition-colors duration-200 font-normal tracking-normal py-2 px-4 text-sm text-center">
                             {subItem.text}
                           </button>
                         </Link>

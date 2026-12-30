@@ -56,9 +56,9 @@ export default async function Newsletter({
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-amber-50 via-yellow-50 to-white py-12 px-4 sm:px-6 lg:px-8">
+    <main className="site-page py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-gray-900 text-center mb-8 tracking-tight leading-tight">
+        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#163632] text-center mb-8 tracking-wide leading-tight">
           電子週刊
         </h1>
 
@@ -111,7 +111,7 @@ export default async function Newsletter({
                 key={item.id}
                 className="bg-white rounded-2xl shadow-md p-6 sm:p-8 mb-8 hover:shadow-xl transition-all duration-300 ease-in-out transform hover:-translate-y-1"
               >
-                <h3 className="text-2xl font-serif font-semibold text-gray-800 mb-2 tracking-wide">
+                <h3 className="text-2xl font-serif font-semibold text-[#163632] mb-2 tracking-wide">
                   {item.title}
                 </h3>
                 <p className="text-sm text-gray-500 font-sans mb-4">日期：{item.date}</p>

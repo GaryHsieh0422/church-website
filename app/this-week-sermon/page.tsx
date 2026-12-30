@@ -45,9 +45,9 @@ export default async function ThisWeekSermon() {
   const embedUrl = sermon ? getYouTubeEmbedUrl(sermon.youtube_url) : null;
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#fef8e8] via-[#f9f0d8] to-[#f0e2b8] py-16 font-sans">
+    <main className="site-page py-16">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-5xl md:text-6xl font-serif font-bold text-gray-900 text-center mb-12 tracking-tight leading-tight">
+        <h1 className="text-5xl md:text-6xl font-serif font-bold text-[#163632] text-center mb-12 tracking-wide leading-tight">
           本週講道
         </h1>
 
@@ -58,7 +58,7 @@ export default async function ThisWeekSermon() {
           </div>
         ) : (
           <div className="bg-gradient-to-t from-amber-50 to-white rounded-2xl shadow-2xl p-8 mb-10 border border-amber-200 hover:shadow-3xl transition-shadow duration-300">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-800 mb-4 tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#163632] mb-4 tracking-wide">
               {sermon.title}
             </h2>
 

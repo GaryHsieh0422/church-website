@@ -63,9 +63,9 @@ export default async function AnnualReport({
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#fdfaf0] via-[#f9f0d8] to-[#f0e2b8] py-16">
+    <main className="site-page py-16">
       <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-gray-900 text-center mb-8 tracking-tight leading-tight">
+        <h1 className="text-4xl sm:text-5xl font-serif font-extrabold text-[#163632] text-center mb-8 tracking-wide leading-tight">
           雅博堂年報
         </h1>
 

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 const ScheduleBlock = ({
@@ -11,14 +9,15 @@ const ScheduleBlock = ({
   date: string;
   time: React.ReactNode;
 }) => (
-  <div className="relative bg-gradient-to-br from-amber-100 via-white to-orange-100 bg-opacity-80 p-4 sm:p-6 md:p-8 rounded-2xl shadow-2xl text-gray-900 w-full min-w-[200px] max-w-[90vw] sm:max-w-[30vw] border-2 border-solid border-amber-400 backdrop-blur-sm overflow-hidden">
-    <div className="absolute top-4 left-4 w-6 h-6 bg-amber-300 rounded-full flex items-center justify-center">
+  <div className="relative bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-md text-[#163632] w-full min-w-[200px] max-w-[90vw] sm:max-w-[30vw] border border-[#c3e7de] overflow-hidden">
+    <div className="absolute top-4 left-4 w-6 h-6 bg-[#e3f4ef] rounded-full flex items-center justify-center">
       <svg
-        className="w-4 h-4 text-orange-600"
+        className="w-4 h-4 text-[#1f6f66]"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
         <path
           strokeLinecap="round"
@@ -28,13 +27,13 @@ const ScheduleBlock = ({
         />
       </svg>
     </div>
-    <h3 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent border-b-2 border-amber-200 pb-3 pl-8 font-serif font-lora">
+    <h3 className="text-xl sm:text-2xl font-bold text-[#163632] border-b border-[#d7efe8] pb-3 pl-8 font-serif">
       {title}
     </h3>
-    <p className="mt-4 text-base sm:text-lg font-serif font-lora text-amber-600 font-medium drop-shadow-sm">
+    <p className="mt-4 text-base sm:text-lg font-serif text-[#1d6b61]">
       {date}
     </p>
-    <p className="mt-3 text-base sm:text-lg font-serif font-lora text-orange-600 font-medium drop-shadow-sm">
+    <p className="mt-3 text-base sm:text-lg font-serif text-[#8a5a28]">
       {time}
     </p>
   </div>
@@ -42,22 +41,11 @@ const ScheduleBlock = ({
 
 const Schedule = () => {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center relative border-2 border-solid border-white p-4">
-      <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="w-full h-full bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/image.png')",
-            filter: "blur(8px)",
-            backgroundSize: "cover",
-            backgroundColor: "rgba(0, 0, 0, 0.2)",
-          }}
-        />
-      </div>
-      <div className="relative text-center w-full max-w-6xl z-10">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8 font-serif font-lora">
+    <section id="timetable" className="bg-[#f7fcfb] py-16 sm:py-20 px-4">
+      <div className="text-center w-full max-w-6xl mx-auto">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#163632] mb-8 font-serif tracking-wide">
           崇拜時間表
-        </h1>
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-6 justify-center">
           <ScheduleBlock
             title="成人崇拜"
@@ -67,7 +55,7 @@ const Schedule = () => {
           <ScheduleBlock
             title="兒童崇拜"
             date="週日上午"
-            time="10:00 - 11 TTS: 11:30"
+            time="10:00 - 11:30"
           />
           <ScheduleBlock
             title="家庭崇拜及家聚"
@@ -80,20 +68,21 @@ const Schedule = () => {
               </>
             }
           />
-          <ScheduleBlock
-            title="少年GPS慶典"
-            date="每月第三個週六"
-            time="15:00 - 18:00"
-          />
-          <ScheduleBlock title="少年小組" date="週六" time="16:00 - 18:00" />
-          <ScheduleBlock
-            title="祈禱會"
-            date="每月第三個崇拜後"
-            time="11:30 - 13:00"
-          />
+          <div className="col-span-1 sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <ScheduleBlock
+              title="少年小組"
+              date="週六"
+              time="16:00 - 18:00"
+            />
+            <ScheduleBlock
+              title="祈禱會"
+              date="每月第三個崇拜後"
+              time="11:30 - 13:00"
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

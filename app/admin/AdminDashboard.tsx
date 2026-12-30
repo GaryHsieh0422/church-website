@@ -291,12 +291,12 @@ export default function AdminDashboard({ initialUserEmail = '' }: AdminDashboard
   };
 
   return (
-    <div className="min-h-screen bg-[#fdfaf0]">
+    <div className="site-page">
       {/* Simple Top Bar */}
       <div className="bg-white border-b border-amber-100 sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <div>
-            <span className="font-serif text-2xl font-bold text-gray-900">雅博堂管理後台</span>
+            <span className="font-serif text-2xl font-bold text-[#163632]">雅博堂管理後台</span>
             <span className="ml-3 text-sm text-amber-600">Admin Dashboard</span>
           </div>
           <div className="flex items-center gap-4 text-sm">

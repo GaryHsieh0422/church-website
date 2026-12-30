@@ -22,14 +22,9 @@ export default async function Sermons() {
   const displaySermons = sermons.slice(0, 24);
 
   return (
-    <main
-      className="min-h-screen"
-      style={{
-        background: "linear-gradient(135deg, #fef9e7, #f7e4bc, #ffffff)",
-      }}
-    >
+    <main className="site-page">
       <div className="container mx-auto px-4 py-12">
-        <h1 className="text-5xl font-serif font-bold text-gray-900 text-center mb-10 tracking-tight">
+        <h1 className="text-5xl font-serif font-bold text-[#163632] text-center mb-10 tracking-wide">
           講道重溫
         </h1>
 
@@ -60,7 +55,7 @@ export default async function Sermons() {
                   <Link
                     href={href}
                     key={sermon.id}
-                    className="block bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+                    className="block bg-white rounded-xl shadow-md overflow-hidden border border-[#c3e7de] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
                   >
                     <div className="relative h-0 pb-[56.25%] bg-gray-100">
                       {sermon.cover_image_url ? (
@@ -78,7 +73,7 @@ export default async function Sermons() {
                       )}
                     </div>
                     <div className="p-4">
-                      <h3 className="text-lg font-serif font-semibold text-gray-900 line-clamp-2 leading-tight">
+                      <h3 className="text-lg font-serif font-semibold text-[#163632] line-clamp-2 leading-tight">
                         {sermon.title}
                       </h3>
                       {sermon.scripture && (

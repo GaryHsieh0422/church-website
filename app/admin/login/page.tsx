@@ -57,11 +57,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#fdfaf0] via-[#f9f0d8] to-[#f0e2b8] flex items-center justify-center p-6">
+    <div className="site-page flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-amber-100">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-serif font-bold text-gray-900">
+            <h1 className="text-3xl font-serif font-bold text-[#163632]">
               雅博堂管理後台
             </h1>
             <p className="text-gray-500 mt-2 text-sm font-sans">請登入以管理內容</p>

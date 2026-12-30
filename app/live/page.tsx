@@ -36,7 +36,7 @@ function LiveContent() {
         "https://www.youtube.com/watch?si=d6DuxSepmhZvTnUB&v=nMJ7VXOVjdQ&feature=youtu.be":
           "你如何在日常生活中體現對神的信仰？",
       };
-      setReflection(reflections[videoUrl as keyof typeof reflections] || "請反思這次講道的內容。");
+      setReflection(reflections[videoUrl as keyof typeof reflections] || "");
     }
   }, [videoUrl]);
 
@@ -57,7 +57,7 @@ function LiveContent() {
   const audioUrl = searchParams.get("audio") || "/sermon1.mp3";
 
   return (
-    <main className="live-page-main w-full min-h-screen font-sans relative bg-gradient-to-br from-[#fdfaf0] via-[#f9f0d8] to-[#f0e2b8] overflow-hidden">
+    <main className="live-page-main site-page w-full font-sans relative overflow-hidden">
       <style jsx global>{`
         @keyframes fadeInUp {
           0% {
@@ -76,7 +76,7 @@ function LiveContent() {
           content: "";
           position: absolute;
           inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c7a0' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30v4h4v2h-4v4h-2v-4h-4v-2h4v-4h2zM6 34v4h4v2H6v4H4v-4H0v-2h4v-4h2zm0-30v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231f6f66' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30v4h4v2h-4v4h-2v-4h-4v-2h4v-4h2zM6 34v4h4v2H6v4H4v-4H0v-2h4v-4h2zm0-30v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
           background-repeat: repeat;
           z-index: 0;
         }
@@ -88,12 +88,12 @@ function LiveContent() {
       <div className="live-container mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex flex-col items-center space-y-12">
           <div className="w-full max-w-5xl relative">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 text-center tracking-tight leading-tight animate-fadeInUp">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#163632] text-center tracking-wide leading-tight animate-fadeInUp">
               {title}
             </h2>
             <Link
               href="/sermons"
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 px-4 py-2 text-sm font-semibold bg-gray-100 text-gray-800 hover:bg-gray-200 rounded-lg transition-colors flex items-center gap-1"
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 px-4 py-2 text-sm font-semibold bg-white text-[#163632] border border-[#c3e7de] hover:bg-[#e7f6f1] rounded-lg transition-colors flex items-center gap-1"
               aria-label="返回講道頁面"
             >
               ← 返回講道
@@ -155,9 +155,11 @@ function LiveContent() {
               音頻播放
             </button>
           </div>
-          <p className="text-3xl font-bold text-black text-center my-8">
-            {reflection}
-          </p>
+          {reflection && (
+            <p className="text-3xl font-bold text-black text-center my-8">
+              {reflection}
+            </p>
+          )}
         </div>
       </div>
     </main>

@@ -1,10 +1,26 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 
-/* app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+@theme {
+  --font-serif: "Songti SC", "Songti TC", "PMingLiU", "Noto Serif TC", Georgia, serif;
+  --color-amber-50: #f4fbf9;
+  --color-amber-100: #e3f4ef;
+  --color-amber-200: #c3e7de;
+  --color-amber-300: #96d4c6;
+  --color-amber-400: #5aafa0;
+  --color-amber-500: #2f8f80;
+  --color-amber-600: #1f6f66;
+  --color-amber-700: #1a5c55;
+  --color-amber-800: #164840;
+  --color-amber-900: #123832;
+  --color-amber-950: #0c2422;
+  --color-orange-50: #fbf6ee;
+  --color-orange-100: #f3e6d0;
+  --color-orange-200: #e6d0a8;
+  --color-orange-600: #8a5a28;
+  --color-orange-700: #73491f;
+  --color-orange-800: #5c3a1a;
+  --color-yellow-50: #f7fcfb;
+}
 
 html {
   scroll-behavior: smooth;
@@ -12,5 +28,145 @@ html {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu;
+  background: #f4fbf9;
+  color: #163632;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK",
+    "PingFang TC", "Noto Sans CJK TC", sans-serif;
+}
+
+.site-page {
+  min-height: 100vh;
+  color: #163632;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% -8%, rgba(255, 255, 255, 0.92), transparent 58%),
+    linear-gradient(180deg, #f7fcfb 0%, #e7f5f1 52%, #f4fbf9 100%);
+}
+
+/* First screen on 主頁. Sized to fill whatever the banner leaves of the viewport. */
+.slogan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(22rem, calc(100svh - 25vw - 4.75rem));
+  padding: 2.75rem 1.25rem 4.75rem;
+  overflow: hidden;
+  text-align: center;
+  color: #163632;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(255, 255, 255, 0.85), transparent 68%),
+    linear-gradient(180deg, #f7fcfb 0%, #d9f3ec 58%, #8fcfc2 100%);
+}
+
+.slogan-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+  animation: slogan-in 0.7s ease both;
+}
+
+.slogan-kicker {
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #1d6b61;
+}
+
+.slogan-title {
+  margin: 0;
+  padding-left: 0.14em;
+  font-family: "Songti SC", "Songti TC", "PMingLiU", "Noto Serif TC", serif;
+  font-size: clamp(2.7rem, 9vw, 6.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.14em;
+}
+
+.slogan-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1.15rem 0 0.35rem;
+  color: #9a7040;
+}
+
+.slogan-rule span {
+  width: min(18vw, 5.5rem);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.slogan-line {
+  margin: 0.85rem 0 0;
+  padding-left: 0.22em;
+  font-family: "Songti SC", "Songti TC", "PMingLiU", "Noto Serif TC", serif;
+  font-size: clamp(1.15rem, 3.1vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #8a5a28;
+}
+
+.slogan-more {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.25rem;
+  color: #1d6b61;
+  font-size: 0.92rem;
+  letter-spacing: 0.28em;
+  text-decoration: none;
+}
+
+.slogan-more span {
+  display: block;
+  margin-top: 0.35rem;
+  letter-spacing: 0;
+  font-size: 1rem;
+}
+
+.slogan-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 7.5rem;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .slogan-kicker {
+    font-size: 0.95rem;
+    letter-spacing: 0.34em;
+  }
+
+  .slogan-title {
+    padding-left: 0.22em;
+    letter-spacing: 0.22em;
+  }
+
+  .slogan-line {
+    padding-left: 0.32em;
+    letter-spacing: 0.32em;
+  }
+}
+
+@keyframes slogan-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slogan-inner {
+    animation: none;
+  }
 }

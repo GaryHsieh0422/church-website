@@ -1,30 +1,20 @@
 import type { Metadata } from "next";
 import "../app/globals.css";
-import { Lora } from "next/font/google";
-
-const lora = Lora({ subsets: ["latin"], weight: ["400", "700"] });
-
-import type { AppProps } from "next/app";
-
-export function MyApp({ Component, pageProps }: AppProps) {
-  return (
-    <main className={lora.className}>
-      <Component {...pageProps} />
-    </main>
-  );
-}
+import LayoutContent from "@/components/layout-content";
 
 export const metadata: Metadata = {
   title:
     "中國基督教播道會雅博堂-Evangelical Free Church of China breezy church",
   description:
     "中國基督教播道會雅博堂-Evangelical Free Church of China breezy church",
+  icons: {
+    icon: "/church_logo.png",
+    apple: "/church_logo.png",
+  },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
 };
-
-import LayoutContent from "@/components/layout-content";
 
 export default function RootLayout({
   children,
@@ -32,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="zh-Hant">
       <body className="flex flex-col min-h-screen">
         <LayoutContent>{children}</LayoutContent>
       </body>
