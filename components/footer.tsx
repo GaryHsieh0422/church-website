@@ -137,7 +137,7 @@ export default function Footer() {
               <path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 2v2h-2V4h2zm-4 0v6h-2V4h2zm-4 0v2h-2V4h2zm-4 0v6h-2V4h2zm-4 0v2h-2V4h2zm14 4v2h-2V8h2zm-4 0v6h-2V8h2zm-4 0v2h-2V8h2zm-4 0v6h-2V8h2zm-4 0v2h-2V8h2zm14 4v6h-2v-6h2zm-4 0v2h-2v-2h2zm-4 0v6h-2v-6h2zm-4 0v2h-2v-2h2zm-4 0v6h-2v-6h2z" />
             </svg>
             <a href="tel:+85246120100" className="hover:underline">
-              (852) 4612 0100
+              (852) 3846 8385
             </a>
           </div>
         </div>

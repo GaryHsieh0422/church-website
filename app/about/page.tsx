@@ -83,7 +83,7 @@ export default function About() {
   return (
     <main className="site-page py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-extrabold text-center text-[#163632] mb-12 tracking-wide leading-tight">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-bold text-center text-[#163632] mb-12 tracking-wide leading-tight">
           關於教會
         </h1>
 
